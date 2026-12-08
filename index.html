@@ -7,6 +7,9 @@
 <meta name="supported-color-schemes" content="light">
 <title>DASHBOARD MAKLUMAT KELAS</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: only light;
@@ -18,24 +21,39 @@
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 16px; }
-  header { background: var(--head); color: #ffffff; border-bottom: 3px solid var(--brand); }
+  header { color: var(--ink); }
   header .wrap { padding-block: 18px 0; }
-  header h1 { margin: 0; font-size: 1.35rem; letter-spacing: .01em; }
-  header p { margin: 2px 0 0; opacity: .85; font-size: .9rem; }
-  header p.moto { font-weight: 600; letter-spacing: .06em; opacity: .8; font-size: .8rem; }
-  .head-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 14px; }
-  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-  .logo { width: 64px; height: 64px; flex: none; }
-  .jam { text-align: right; font-variant-numeric: tabular-nums; }
-  .jam .tkh { font-size: .85rem; opacity: .85; }
-  .jam .msa { font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: .02em; }
-  nav { display: flex; gap: 4px; justify-content: center; }
-  nav button { appearance: none; border: 0; background: transparent; color: inherit; opacity: .75; font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px 10px 0 0; cursor: pointer; }
-  nav button[aria-selected="true"] { background: var(--bg); color: var(--ink); opacity: 1; }
-  nav button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  /* ---- Header banner (logo + gambar sekolah) ---- */
+  .hero { position: relative; overflow: hidden; isolation: isolate; min-height: 236px; border-radius: 22px; background: linear-gradient(120deg, #0a2470 0%, #0d32a0 55%, #0b2b8c 100%); color: #ffffff; box-shadow: 0 14px 34px rgba(13, 40, 110, .22), 0 2px 6px rgba(13, 40, 110, .12); }
+  .hero-photo { position: absolute; inset: 0 0 0 auto; width: 64%; z-index: -2; background: url("assets/sekolah.jpg") center 42% / cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b2a86 0%, #0d32a0 36%, rgba(13, 50, 160, .82) 46%, rgba(13, 50, 160, .35) 58%, rgba(13, 50, 160, 0) 70%); }
+  .hero-dots { position: absolute; z-index: -1; pointer-events: none; opacity: .28; background: radial-gradient(circle, #ffffff 1.3px, transparent 1.6px) 0 0 / 15px 15px; }
+  .hero-dots.d1 { left: 36px; bottom: 30px; width: 170px; height: 80px; }
+  .hero-dots.d2 { left: 48%; top: 26px; width: 110px; height: 60px; opacity: .2; }
+  .hero-content { position: relative; display: flex; align-items: center; gap: 30px; padding: 30px 40px 46px; }
+  .hero-logo { flex: none; width: 168px; height: 168px; border-radius: 50%; display: grid; place-items: center; background: #ffffff; box-shadow: 0 0 0 9px rgba(255, 255, 255, .14), 0 0 0 18px rgba(255, 255, 255, .06), 0 12px 28px rgba(0, 0, 0, .35); }
+  .hero-logo img { width: 92%; height: 92%; object-fit: contain; }
+  .hero-div { flex: none; align-self: stretch; width: 2px; margin-block: 8px; background: linear-gradient(transparent, rgba(255, 255, 255, .45), transparent); }
+  .hero-text { min-width: 0; }
+  .hero h1 { margin: 0; font-family: "Poppins", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.45rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+  .hero .hero-sk { margin: 10px 0 0; font-family: "Poppins", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.15rem, 2.3vw, 1.95rem); line-height: 1.1; letter-spacing: .05em; color: #5cc8ff; text-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+  .hero .hero-alamat { margin: 8px 0 0; font-size: .88rem; font-weight: 600; opacity: .9; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+  .hero-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(90deg, #1d4fd8, #2563eb); }
+  .hero-bar::after { content: ""; position: absolute; right: 0; bottom: 0; width: 54%; height: 34px; background: linear-gradient(90deg, #3b82f6, #4ea0ff); clip-path: polygon(46px 0, 100% 0, 100% 100%, 0 100%); }
+  .jam { position: absolute; top: 18px; right: 20px; text-align: right; font-variant-numeric: tabular-nums; padding: 8px 14px; border-radius: 14px; background: rgba(8, 28, 90, .55); border: 1px solid rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .jam .tkh { font-size: .8rem; opacity: .9; }
+  .jam .msa { font-size: 1.4rem; font-weight: 700; line-height: 1.2; letter-spacing: .02em; }
+  nav { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+  nav button { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--brand); font: inherit; font-weight: 600; padding: 9px 22px; border-radius: 999px; cursor: pointer; box-shadow: 0 1px 2px rgba(20, 40, 75, .06); }
+  nav button:hover { border-color: #b9c7e3; }
+  nav button[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #ffffff; }
+  nav button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   main { flex: 1 0 auto; width: 100%; padding-block: 22px 48px; }
-  footer { background: var(--head); color: #ffffff; text-align: center; font-size: .85rem; letter-spacing: .02em; padding-block: 14px; border-top: 3px solid var(--brand); }
-  footer .wrap { opacity: .9; }
+  footer { background: #f7f6f3; color: #2b2b2b; text-align: center; padding-block: 12px 10px; border-top: 1px solid #ebe8e2; }
+  footer .ft-nama { margin: 0; font-family: "Poppins", system-ui, sans-serif; font-weight: 600; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #262626; padding-left: .32em; }
+  footer .ft-sub { margin: 3px 0 0; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: #6f6f6f; padding-left: .24em; }
+  footer .ft-sub .dot { color: #c9a24a; margin: 0 .5em; }
+  footer .ft-garis { display: block; width: 24px; height: 1.5px; margin: 5px auto 0; background: #c99a3c; border-radius: 2px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
   .banner { border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: .9rem; background: var(--warn-soft); color: var(--warn); }
   .banner.err { background: var(--err-soft); color: var(--err); }
@@ -125,28 +143,6 @@
   .login { max-width: 380px; margin: 24px auto; }
   .login h2, .card h2 { margin-top: 0; font-size: 1.1rem; }
   .login form { display: flex; gap: 8px; }
-  .stack-sm { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-  .stack-sm input, .row-add input, .cari-akses { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font: inherit; }
-  .row-add { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
-  .row-add input { flex: 1; min-width: 200px; }
-  .cari-akses { width: 100%; box-sizing: border-box; margin-bottom: 6px; }
-  .akses-list { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
-  .akses-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: .9rem; }
-  .akses-row:first-child { border-top: 0; }
-  .akses-row small { color: var(--muted); }
-  .akses-row .acts { display: flex; gap: 6px; flex: none; }
-  .btn-buang { background: #fdecea; color: #b3261e; border: 1px solid #f3c7c0; border-radius: 8px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600; padding: 5px 10px; }
-  .req-kotak { background: #fff8e6; border: 1px solid #f1dca6; border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
-  .auth-btn { margin-top: 6px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; font: inherit; font-size: .8rem; font-weight: 600; border-radius: 999px; padding: 4px 12px; cursor: pointer; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .auth-btn.in { background: rgba(255,255,255,.15); }
-  .kunci { color: var(--muted); font-style: italic; font-size: .85em; }
-  .pdpa { max-width: 480px; border: 0; border-radius: 16px; padding: 26px 24px; text-align: center; }
-  .pdpa::backdrop { background: rgba(10, 20, 40, .55); }
-  .pdpa h2 { margin: 6px 0 10px; font-size: 1.2rem; }
-  .pdpa p { margin: 0 0 10px; line-height: 1.55; }
-  .pdpa p.kecil { font-size: .85rem; color: var(--muted); }
-  .pdpa-ico { width: 54px; height: 54px; border-radius: 50%; background: var(--brand-soft); display: grid; place-items: center; margin: 0 auto; font-size: 24px; }
-  .pdpa .acts-row { justify-content: center; flex-wrap: wrap; margin-top: 14px; }
   .login input { flex: 1; min-width: 0; }
   .msg { margin: 10px 0 0; font-size: .9rem; color: var(--err); min-height: 1.3em; }
   .drop { display: block; border: 2px dashed var(--line); border-radius: var(--radius); padding: 34px 16px; text-align: center; cursor: pointer; color: var(--muted); }
@@ -166,16 +162,23 @@
   /* ---- Mudah alih ---- */
   @media screen and (max-width: 640px) {
     .wrap { padding-inline: 14px; }
-    header .wrap { padding-block: 14px 0; }
-    .head-top { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 10px; }
-    .logo { width: 48px; height: 48px; }
-    .brand { gap: 12px; }
-    header h1 { font-size: 1.05rem; line-height: 1.25; }
-    header p { font-size: .8rem; }
-    .jam { text-align: left; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-    .jam .msa { font-size: 1.15rem; }
-    nav { gap: 2px; }
-    nav button { flex: 1; padding: 11px 8px; }
+    header .wrap { padding-block: 12px 0; }
+    .hero { min-height: 0; border-radius: 18px; }
+    .hero-photo { width: 100%; }
+    .hero::before { background: linear-gradient(180deg, rgba(11, 42, 134, .78) 0%, rgba(13, 50, 160, .9) 100%); }
+    .hero-dots.d2 { display: none; }
+    .hero-content { gap: 14px; padding: 18px 16px 30px; flex-wrap: wrap; }
+    .hero-logo { width: 78px; height: 78px; box-shadow: 0 0 0 5px rgba(255, 255, 255, .14), 0 6px 16px rgba(0, 0, 0, .35); }
+    .hero-div { display: none; }
+    .hero-text { flex: 1; }
+    .hero .hero-sk { margin-top: 6px; }
+    .hero .hero-alamat { font-size: .74rem; letter-spacing: .02em; }
+    .hero-bar { height: 8px; }
+    .hero-bar::after { height: 20px; width: 60%; clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%); }
+    .jam { position: static; width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; text-align: left; padding: 6px 12px; }
+    .jam .msa { font-size: 1.1rem; }
+    nav { gap: 6px; margin-top: 12px; }
+    nav button { flex: 1; padding: 10px 8px; }
     main { padding-block: 16px 32px; }
     .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
     .tiles .tile:first-child { grid-column: 1 / -1; text-align: center; }
@@ -252,20 +255,24 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="head-top">
-      <div class="brand">
-        <img class="logo" src="assets/logo.png" alt="Logo SK Seri Jaya" width="64" height="64">
-        <div>
-          <h1>DASHBOARD MAKLUMAT KELAS</h1>
-          <p id="sekolah">Sekolah Kebangsaan Seri Jaya</p>
-          <p class="moto">BERILMU • BERTAQWA • ISTIQAMAH</p>
+    <div class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-dots d1" aria-hidden="true"></div>
+      <div class="hero-dots d2" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-logo"><img src="assets/logo-sksj.png" alt="Logo SK Seri Jaya" width="160" height="160"></div>
+        <div class="hero-div" aria-hidden="true"></div>
+        <div class="hero-text">
+          <h1>Dashboard<br>Maklumat Kelas</h1>
+          <p class="hero-sk">SK SERI JAYA</p>
+          <p class="hero-alamat"><span id="sekolah">SEKOLAH KEBANGSAAN SERI JAYA</span>, 24000 KEMAMAN, TERENGGANU</p>
+        </div>
+        <div class="jam" role="timer" aria-label="Tarikh dan masa semasa">
+          <div class="tkh" id="tarikh"></div>
+          <div class="msa" id="masa"></div>
         </div>
       </div>
-      <div class="jam" role="timer" aria-label="Tarikh dan masa semasa">
-        <div class="tkh" id="tarikh"></div>
-        <div class="msa" id="masa"></div>
-        <button type="button" class="auth-btn" id="authBtn">Log masuk</button>
-      </div>
+      <div class="hero-bar" aria-hidden="true"></div>
     </div>
     <nav role="tablist" aria-label="Menu utama">
       <button role="tab" id="t-murid" aria-controls="p-murid" aria-selected="true">Maklumat Kelas</button>
@@ -283,21 +290,12 @@
   <!-- ===== Tab: Admin ===== -->
   <section id="p-admin" role="tabpanel" aria-labelledby="t-admin" hidden>
     <div id="login" class="card login">
-      <h2>Tetapan (admin sahaja)</h2>
-      <p class="asof" id="login-text">Log masuk dengan akaun Google admin untuk memuat naik senarai murid.</p>
+      <h2>Log masuk Tetapan</h2>
+      <form id="login-form" autocomplete="off">
+        <input type="password" id="pw" placeholder="Kata laluan" aria-label="Kata laluan Tetapan" required>
+        <button class="btn primary" type="submit">Masuk</button>
+      </form>
       <p class="msg" id="login-msg" role="alert"></p>
-      <div id="req-box" hidden>
-        <p class="asof" id="req-status"></p>
-        <div id="req-form" class="stack-sm">
-          <input id="req-nama" maxlength="120" placeholder="Nama penuh" aria-label="Nama penuh">
-          <input id="req-jawatan" maxlength="120" placeholder="Jawatan (cth: Guru, Kerani)" aria-label="Jawatan">
-          <button class="btn primary" type="button" id="req-send">Mohon akses</button>
-        </div>
-      </div>
-      <div class="stack-sm">
-        <button class="btn primary" type="button" id="login-google">Log masuk dengan Google</button>
-        <button class="btn" type="button" id="login-out" hidden>Log keluar / guna akaun lain</button>
-      </div>
     </div>
 
     <div id="panel" class="stack" hidden>
@@ -314,15 +312,6 @@
         <div id="result" role="status"></div>
       </div>
       <div class="card">
-        <h2>Urus akses e-mel guru &amp; staf</h2>
-        <p class="asof">Tambah e-mel guru baharu atau kerani, dan buang e-mel guru yang berpindah. Senarai ini dikongsi dengan eGuruSejaya dan Sistem Jana Dokumen Murid.</p>
-        <div id="akses-req"></div>
-        <div class="row-add"><input id="akses-baru" type="email" placeholder="E-mel baharu (cth: g-12345678@moe-dl.edu.my)" aria-label="E-mel baharu"><button class="btn primary" id="akses-tambah" type="button">Tambah</button></div>
-        <input id="akses-cari" type="search" placeholder="Cari e-mel…" aria-label="Cari e-mel" class="cari-akses">
-        <p class="asof" id="akses-info"></p>
-        <div id="akses-list" class="akses-list"></div>
-      </div>
-      <div class="card">
         <h2>Data semasa dalam sistem</h2>
         <div id="current"></div>
         <button class="btn xls" id="download-original" type="button" disabled>Muat turun fail asal</button>
@@ -332,26 +321,20 @@
   </section>
 </main>
 
-<footer><div class="wrap">Mohd Shahril | SK Seri Jaya | Terengganu</div></footer>
+<footer><div class="wrap">
+  <p class="ft-nama">Mohd Shahril</p>
+  <p class="ft-sub">SK Seri Jaya<span class="dot" aria-hidden="true">•</span>Terengganu</p>
+  <span class="ft-garis" aria-hidden="true"></span>
+</div></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
-<dialog id="pdpa" class="pdpa" aria-labelledby="pdpa-title">
-  <div class="pdpa-ico" aria-hidden="true">🔒</div>
-  <h2 id="pdpa-title">Makluman Perlindungan Data</h2>
-  <p>Tanpa log masuk, anda boleh melihat <b>maklumat asas</b> murid dan kelas sahaja: nama, kelas, jantina dan status.</p>
-  <p><b>ID Murid dan No. Kad Pengenalan</b> murid hanya dipaparkan kepada guru dan staf SK Seri Jaya yang <b>log masuk menggunakan e-mel DELIMa KPM</b> (<i>@moe-dl.edu.my</i>).</p>
-  <p class="kecil">Langkah ini mematuhi Akta Perlindungan Data Peribadi 2010 (PDPA). Guru baharu yang belum mempunyai akses boleh log masuk dan menekan <b>Mohon akses</b> di tab Tetapan.</p>
-  <div class="acts-row">
-    <button class="btn" type="button" id="pdpa-tutup">Lihat maklumat asas</button>
-    <button class="btn primary" type="button" id="pdpa-login">Log masuk dengan DELIMa</button>
-  </div>
-</dialog>
 <div id="cetak" aria-hidden="true"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="firebase-config.js"></script>
 <script src="parser.js"></script>
 <script type="module">
+const ADMIN_PASSWORD = 'sksj';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
@@ -360,52 +343,32 @@ const aktif = (m) => !m.status || m.status === 'BERSEKOLAH';
 const fmtTarikh = (ymd) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || ''); return m ? `${+m[3]} ${BULAN[+m[2] - 1]} ${m[1]}` : ''; };
 const fmtMasa = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
-/* ---------- Storan: Firebase Realtime Database + log masuk Google ----------
-   ekelas/awam  : maklumat asas (nama, kelas, jantina, status) - dibaca semua orang
-   ekelas/sulit : ID Murid & No. KP (susunan sama dengan awam) - hanya guru dalam senarai akses
-   Rules Realtime Database yang menguatkuasakan akses; paparan di sini sekadar mengikutnya. */
+/* ---------- Storan: Firebase Firestore (atau mod ujian setempat) ---------- */
 const cfg = window.FIREBASE_CONFIG || {};
-const V = '12.19.0';
-const [{ initializeApp }, dbm, am] = await Promise.all([
-  import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
-  import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`),
-  import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
-]);
-const fbApp = initializeApp(cfg);
-const rtdb = dbm.getDatabase(fbApp);
-const auth = am.getAuth(fbApp);
-const { ref, onValue, get, set, update } = dbm;
-const emailKey = (e) => String(e || '').trim().toLowerCase().replaceAll('.', ',');
-let user = null, isUser = false, isAdmin = false;
-let awam = null, sulit = null, offSulit = null;
+const firebaseSedia = !!cfg.apiKey && !/^ISI_/.test(cfg.apiKey) && !/^ISI_/.test(cfg.projectId || '');
+let store;
 
-function gabung() {
-  if (!awam || !Array.isArray(awam.murid)) return null;
-  const sm = (isUser && sulit && Array.isArray(sulit.murid)) ? sulit.murid : [];
-  return { ...awam, murid: awam.murid.map((m, i) => ({ ...m, status: m.status || '', id: sm[i]?.id || '', kp: sm[i]?.kp || '' })) };
+if (firebaseSedia) {
+  const V = '12.19.0';
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const { getFirestore, doc, onSnapshot, setDoc } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const ref = doc(getFirestore(initializeApp(cfg)), 'data', 'murid');
+  store = {
+    mode: 'firebase',
+    subscribe: (cb, onErr) => onSnapshot(ref, (s) => cb(s.exists() ? s.data() : null), onErr),
+    save: (d) => setDoc(ref, d)
+  };
+} else {
+  const KEY = 'smm_data_ujian';
+  const baca = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+  const subs = new Set();
+  window.addEventListener('storage', () => subs.forEach((cb) => cb(baca())));
+  store = {
+    mode: 'ujian',
+    subscribe: (cb) => { subs.add(cb); cb(baca()); },
+    save: async (d) => { localStorage.setItem(KEY, JSON.stringify(d)); subs.forEach((cb) => cb(d)); }
+  };
 }
-const store = {
-  mode: 'firebase',
-  _cb: null,
-  subscribe: (cb, onErr) => {
-    store._cb = cb;
-    onValue(ref(rtdb, 'ekelas/awam'), (snap) => { awam = snap.val(); cb(gabung()); }, onErr);
-  },
-  save: async (d) => {
-    const asas = d.murid.map((m) => ({ nama: m.nama, status: m.status || '', kelas: m.kelas, j: m.j, t: m.t }));
-    const peribadi = d.murid.map((m) => ({ id: m.id || '', kp: m.kp || '' }));
-    const { murid, ...meta } = d;
-    await update(ref(rtdb), { 'ekelas/awam': { ...meta, murid: asas }, 'ekelas/sulit': { murid: peribadi } });
-  }
-};
-function mulaSulit() {
-  if (offSulit) { offSulit(); offSulit = null; }
-  sulit = null;
-  if (isUser) offSulit = onValue(ref(rtdb, 'ekelas/sulit'), (snap) => { sulit = snap.val(); store._cb?.(gabung()); }, () => {});
-  store._cb?.(gabung());
-}
-const kpPapar = (m) => isUser ? esc(m.kp) : '<span class="kunci">🔒 log masuk</span>';
-const idPapar = (m) => isUser ? esc(m.id) : '<span class="kunci">🔒</span>';
 
 /* Fail asal disimpan dalam pelayar, berasingan daripada data Firestore. */
 function pangkalanFail() {
@@ -504,7 +467,7 @@ function paparMurid() {
       <input type="search" id="cari" placeholder="Cari nama murid atau kelas…" aria-label="Cari nama murid atau kelas" value="${esc(carian)}">
     </div>
     <div class="info-nota" id="info-nota" role="note"><span class="ic" aria-hidden="true">i</span>
-      <p><strong>Klik pada kelas anda</strong> di bawah untuk melihat senarai nama murid dalam kelas tersebut. Senarai itu juga boleh dicetak atau dimuat turun.${isUser ? '' : ' <strong>ID Murid dan No. KP hanya dipaparkan selepas log masuk DELIMa.</strong>'}</p></div>
+      <p><strong>Klik pada kelas anda</strong> di bawah untuk melihat senarai nama murid dalam kelas tersebut. Senarai itu juga boleh dicetak atau dimuat turun.</p></div>
     <div id="hasil"></div>
     <div id="senarai"></div>`;
   el.querySelectorAll('.chip').forEach((b) => b.onclick = () => { tapisTahun = b.dataset.tahun; paparMurid(); });
@@ -529,7 +492,7 @@ function paparHasilMurid(q) {
     <div class="card tbl" style="padding:0"><table class="resp">
       <thead><tr><th class="num">Bil.</th><th>ID Murid</th><th>Nama</th><th>No. KP</th><th>Status</th><th>Nama Kelas</th><th>Jantina</th></tr></thead>
       <tbody>${tunjuk.map((m, i) => `<tr class="${aktif(m) ? '' : 'off'}">
-        <td class="num" data-l="Bil.">${i + 1}</td><td data-l="ID Murid">${idPapar(m)}</td><td class="nama">${esc(m.nama)}</td><td data-l="No. KP">${kpPapar(m)}</td>
+        <td class="num" data-l="Bil.">${i + 1}</td><td data-l="ID Murid">${esc(m.id)}</td><td class="nama">${esc(m.nama)}</td><td data-l="No. KP">${esc(m.kp)}</td>
         <td data-l="Status"><span class="badge ${aktif(m) ? '' : 'off'}">${esc(m.status || '-')}</span></td>
         <td data-l="Nama Kelas"><button class="link" type="button" data-key="${esc(m.t + '|' + m.kelas)}" title="Buka senarai kelas">${esc(m.kelas)}</button></td>
         <td data-l="Jantina" class="${m.j === 'L' ? 'jl' : m.j === 'P' ? 'jp' : ''}">${teksJantina(m.j)}</td></tr>`).join('')}</tbody>
@@ -575,7 +538,7 @@ function bukaDialog(html) {
 
 function barisMurid(list) {
   return list.map((m, i) => `<tr class="${aktif(m) ? '' : 'off'}">
-        <td class="num" data-l="Bil.">${i + 1}</td><td data-l="ID Murid">${idPapar(m)}</td><td class="nama">${esc(m.nama)}</td><td data-l="No. KP">${kpPapar(m)}</td>
+        <td class="num" data-l="Bil.">${i + 1}</td><td data-l="ID Murid">${esc(m.id)}</td><td class="nama">${esc(m.nama)}</td><td data-l="No. KP">${esc(m.kp)}</td>
         <td data-l="Status"><span class="badge ${aktif(m) ? '' : 'off'}">${esc(m.status || '-')}</span></td><td data-l="Nama Kelas">${esc(m.kelas)}</td>
         <td data-l="Jantina" class="${m.j === 'L' ? 'jl' : m.j === 'P' ? 'jp' : ''}">${teksJantina(m.j)}</td></tr>`).join('');
 }
@@ -680,7 +643,7 @@ async function cetak(ks, jenis, nama) {
     html = ks.map((k) => `<section class="pg">${kepalaCetak('Senarai Murid — ' + esc(k.kelas))}
       <p class="ct">Jumlah ${k.jumlah} murid · Lelaki ${k.l} · Perempuan ${k.p}</p>
       <table><thead><tr>${TAJUK_LAJUR.map((t, i) => `<th${i === 0 ? ' class="num"' : ''}>${t}</th>`).join('')}</tr></thead>
-      <tbody>${muridUrut(k).map((m, i) => `<tr class="${aktif(m) ? '' : 'off'}"><td class="num">${i + 1}</td><td>${isUser ? esc(m.id) : '-'}</td><td>${esc(m.nama)}</td><td>${isUser ? esc(m.kp) : '-'}</td><td>${esc(m.status || '-')}</td><td>${esc(m.kelas)}</td><td>${teksJantina(m.j)}</td></tr>`).join('')}</tbody></table></section>`).join('');
+      <tbody>${muridUrut(k).map((m, i) => `<tr class="${aktif(m) ? '' : 'off'}"><td class="num">${i + 1}</td><td>${esc(m.id)}</td><td>${esc(m.nama)}</td><td>${esc(m.kp)}</td><td>${esc(m.status || '-')}</td><td>${esc(m.kelas)}</td><td>${teksJantina(m.j)}</td></tr>`).join('')}</tbody></table></section>`).join('');
   }
   const kotak = $('#cetak');
   kotak.innerHTML = html;
@@ -719,7 +682,7 @@ function muatTurun(ks, jenis, nama) {
   }
   if (jenis === 'senarai') {
     for (const k of ks) {
-      tambah(k.kelas, [TAJUK_LAJUR, ...muridUrut(k).map((m, i) => [i + 1, isUser ? m.id : '-', m.nama, isUser ? m.kp : '-', m.status, m.kelas, teksJantina(m.j)])], [6, 14, 44, 15, 13, 26, 12]);
+      tambah(k.kelas, [TAJUK_LAJUR, ...muridUrut(k).map((m, i) => [i + 1, m.id, m.nama, m.kp, m.status, m.kelas, teksJantina(m.j)])], [6, 14, 44, 15, 13, 26, 12]);
     }
   }
   const tarikh = data.tarikhData || new Date().toISOString().slice(0, 10);
@@ -744,7 +707,6 @@ function setResult(kind, html) { $('#result').innerHTML = html ? `<div class="re
 
 async function uploadFail(file) {
   if (!file) return;
-  if (!isAdmin) { setResult('err', '<strong>Gagal:</strong> hanya admin yang log masuk boleh memuat naik.'); return; }
   setResult('wait', `Membaca <strong>${esc(file.name)}</strong>…`);
   try {
     if (typeof XLSX === 'undefined') throw new Error('Pustaka pembaca Excel gagal dimuatkan. Semak sambungan internet dan cuba semula.');
@@ -776,131 +738,18 @@ function pilihTab(nama) {
     $('#p-' + t).hidden = t !== nama;
   }
 }
-let myReq = null;
-let aksesData = {}, offAkses = null, buangPending = '';
-function segarAdmin() {
-  $('#login').hidden = isAdmin; $('#panel').hidden = !isAdmin;
-  const b = $('#authBtn');
-  b.textContent = user ? (user.email || 'Log keluar') : 'Log masuk';
-  b.title = user ? 'Klik untuk log keluar' : 'Log masuk dengan akaun Google guru';
-  b.classList.toggle('in', !!user);
-  $('#login-google').hidden = !!user;
-  $('#login-out').hidden = !user;
-  $('#login-text').textContent = !user ? 'Log masuk dengan akaun Google admin untuk memuat naik senarai murid.'
-    : isUser ? `Akaun ${user.email} tiada akses admin. Anda boleh melihat semua maklumat murid di tab Maklumat Kelas.`
-    : `Log masuk sebagai ${user.email}.`;
-  $('#login-msg').textContent = user && !isUser ? 'E-mel ini belum ada dalam senarai akses SK Seri Jaya.' : '';
-  const perluMohon = !!user && !isUser;
-  $('#req-box').hidden = !perluMohon;
-  if (perluMohon) {
-    $('#req-status').textContent = myReq ? 'Permohonan anda sedang menunggu kelulusan admin. Muat semula halaman selepas diluluskan.' : 'Isi nama dan jawatan, kemudian tekan Mohon akses.';
-    $('#req-form').hidden = !!myReq;
-    if (!$('#req-nama').value) $('#req-nama').value = user.displayName || '';
-  }
-  renderAkses();
-}
+const adminMasuk = () => sessionStorage.getItem('smm_admin') === '1';
+function segarAdmin() { $('#login').hidden = adminMasuk(); $('#panel').hidden = !adminMasuk(); }
 
-const inAppBrowser = () => /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Telegram|WhatsApp|; wv\)/i.test(navigator.userAgent);
-async function login() {
-  if (inAppBrowser()) { alert('Google tidak membenarkan log masuk dalam aplikasi ini. Buka pautan dalam Chrome atau Safari.'); return; }
-  const provider = new am.GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: 'select_account' });
-  try { await am.signInWithPopup(auth, provider); }
-  catch (err) {
-    const c = err?.code || '';
-    if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') {
-      try { await am.signInWithRedirect(auth, provider); } catch (e2) { alert('Log masuk gagal: ' + (e2?.message || e2)); }
-    } else if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') alert('Log masuk gagal: ' + (err?.message || err));
-  }
-}
-am.getRedirectResult(auth).catch((err) => alert('Log masuk gagal: ' + (err?.message || err)));
-const logout = () => am.signOut(auth);
-$('#authBtn').onclick = () => user ? logout() : login();
-$('#login-google').onclick = login;
-$('#login-out').onclick = logout;
-$('#logout').onclick = () => { setResult('', ''); logout(); pilihTab('murid'); };
-
-/* ---- Popup makluman PDPA: sekali bagi setiap sesi, hanya untuk pelawat belum log masuk ---- */
-let pdpaDitunjuk = false;
-function mungkinPdpa() {
-  if (pdpaDitunjuk || user) return;
-  pdpaDitunjuk = true;
-  try { if (sessionStorage.getItem('ekelas_pdpa') === '1') return; sessionStorage.setItem('ekelas_pdpa', '1'); } catch {}
-  if (!$('#dlg').open) $('#pdpa').showModal();
-}
-$('#pdpa-tutup').onclick = () => $('#pdpa').close();
-$('#pdpa-login').onclick = () => { $('#pdpa').close(); login(); };
-
-/* ---- Mohon akses (guru baharu, kerani, dll.) ---- */
-$('#req-send').onclick = async () => {
-  if (!user) return login();
-  const nama = $('#req-nama').value.trim(), jawatan = $('#req-jawatan').value.trim();
-  if (!nama) { $('#login-msg').textContent = 'Sila isi nama penuh.'; return; }
-  try {
-    const d = { emel: user.email, nama, jawatan, masa: Date.now() };
-    await set(ref(rtdb, 'akses/permohonan/' + emailKey(user.email)), d);
-    myReq = d; segarAdmin();
-  } catch (err) { $('#login-msg').textContent = 'Permohonan gagal dihantar: ' + err.message; }
-};
-
-/* ---- Urus akses e-mel (admin) ---- */
-const keyToEmail = (k) => String(k).replaceAll(',', '.');
-function renderAkses() {
-  const list = $('#akses-list'); if (!list) return;
-  if (!isAdmin) { list.innerHTML = ''; $('#akses-req').innerHTML = ''; $('#akses-info').textContent = ''; return; }
-  const q = $('#akses-cari').value.trim().toLowerCase();
-  const users = Object.keys(aksesData.pengguna || {}).filter((k) => aksesData.pengguna[k] === true).map(keyToEmail).sort();
-  const admins = Object.keys(aksesData.admin || {}).filter((k) => aksesData.admin[k] === true).map(keyToEmail).sort();
-  const shown = users.filter((e) => !q || e.includes(q));
-  $('#akses-info').textContent = `${users.length} e-mel dibenarkan. Admin: ${admins.join(', ')}`;
-  list.innerHTML = shown.length ? shown.map((e) => `<div class="akses-row"><span>${esc(e)}</span><div class="acts"><button class="btn-buang" data-ak="buang" data-e="${esc(e)}">${buangPending === e ? 'Klik sekali lagi' : 'Buang'}</button></div></div>`).join('')
-    : '<div class="akses-row"><small>Tiada e-mel sepadan.</small></div>';
-  const req = Object.entries(aksesData.permohonan || {}).filter(([, r]) => r && r.emel).sort((a, b) => (a[1].masa || 0) - (b[1].masa || 0));
-  $('#akses-req').innerHTML = req.length ? `<div class="req-kotak"><strong>Permohonan akses (${req.length})</strong>${req.map(([k, r]) => `<div class="akses-row"><span>${esc(r.nama)} <small>${esc(r.jawatan || '')} · ${esc(r.emel)}</small></span><div class="acts"><button class="btn primary" data-ak="lulus" data-k="${esc(k)}">Lulus</button><button class="btn-buang" data-ak="tolak" data-k="${esc(k)}">Tolak</button></div></div>`).join('')}</div>` : '';
-}
-async function aksesTindakan(paths) {
-  try { await update(ref(rtdb), paths); } catch (err) { alert('Gagal: ' + err.message); }
-}
-$('#akses-cari').oninput = renderAkses;
-$('#akses-tambah').onclick = () => {
-  if (!isAdmin) return;
-  const em = $('#akses-baru').value.trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { alert('Format e-mel tidak sah.'); return; }
-  $('#akses-baru').value = '';
-  aksesTindakan({ ['akses/pengguna/' + emailKey(em)]: true, ['akses/permohonan/' + emailKey(em)]: null });
-};
-$('#akses-baru').onkeydown = (e) => { if (e.key === 'Enter') $('#akses-tambah').click(); };
-$('#panel').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-ak]'); if (!b || !isAdmin) return;
-  const act = b.dataset.ak;
-  if (act === 'buang') {
-    const em = b.dataset.e;
-    if (buangPending !== em) {
-      buangPending = em; renderAkses();
-      setTimeout(() => { if (buangPending === em) { buangPending = ''; renderAkses(); } }, 5000);
-      return;
-    }
-    buangPending = '';
-    aksesTindakan({ ['akses/pengguna/' + emailKey(em)]: null });
-  } else if (act === 'lulus') aksesTindakan({ ['akses/pengguna/' + b.dataset.k]: true, ['akses/permohonan/' + b.dataset.k]: null });
-  else if (act === 'tolak') aksesTindakan({ ['akses/permohonan/' + b.dataset.k]: null });
-});
-
-am.onAuthStateChanged(auth, async (u) => {
-  user = u; isUser = false; isAdmin = false; myReq = null;
-  if (offAkses) { offAkses(); offAkses = null; aksesData = {}; }
-  if (u && u.email) {
-    const k = emailKey(u.email);
-    const own = async (path) => { try { return (await get(ref(rtdb, path + k))).val() === true; } catch { return false; } };
-    const [a, g] = await Promise.all([own('akses/admin/'), own('akses/pengguna/')]);
-    isAdmin = a; isUser = a || g;
-    if (isAdmin) offAkses = onValue(ref(rtdb, 'akses'), (s2) => { aksesData = s2.val() || {}; renderAkses(); }, () => {});
-    if (!isUser) { try { myReq = (await get(ref(rtdb, 'akses/permohonan/' + k))).val(); } catch {} pilihTab('admin'); }
-  }
-  mulaSulit(); segarAdmin(); mungkinPdpa();
-});
 $('#t-murid').onclick = () => pilihTab('murid');
 $('#t-admin').onclick = () => { pilihTab('admin'); segarAdmin(); };
+$('#login-form').onsubmit = (e) => {
+  e.preventDefault();
+  if ($('#pw').value === ADMIN_PASSWORD) { sessionStorage.setItem('smm_admin', '1'); $('#login-msg').textContent = ''; segarAdmin(); }
+  else $('#login-msg').textContent = 'Kata laluan salah.';
+  $('#pw').value = '';
+};
+$('#logout').onclick = () => { sessionStorage.removeItem('smm_admin'); setResult('', ''); segarAdmin(); };
 $('#file').onchange = (e) => uploadFail(e.target.files[0]);
 const drop = $('#drop');
 ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
@@ -919,14 +768,15 @@ kemaskiniJam();
 setInterval(kemaskiniJam, 1000);
 
 /* ---------- Mula ---------- */
+if (store.mode === 'ujian') $('#banner').innerHTML = '<div class="banner"><strong>Mod ujian:</strong> Firebase belum disediakan, data disimpan dalam pelayar ini sahaja. Isi <code>firebase-config.js</code> supaya semua guru boleh melihat data yang sama.</div>';
 
 store.subscribe((d) => {
   data = d; A = d ? analisis(d) : null;
-  if (d && d.sekolah) $('#sekolah').textContent = `${d.sekolah}${d.kod ? ' · ' + d.kod : ''}`;
+  if (d && d.sekolah) $('#sekolah').textContent = `${d.sekolah.toUpperCase()}${d.kod ? ' (' + d.kod + ')' : ''}`;
   paparMurid(); paparSemasa(); semakFailAsal();
 }, (err) => {
   console.error(err);
-  $('#banner').innerHTML = `<div class="banner err"><strong>Tidak dapat menyambung ke Firebase:</strong> ${esc(err.code || err.message)}. Semak sambungan internet.</div>`;
+  $('#banner').innerHTML = `<div class="banner err"><strong>Tidak dapat menyambung ke Firebase:</strong> ${esc(err.code || err.message)}. Semak config dan peraturan Firestore.</div>`;
 });
 segarAdmin();
 </script>
