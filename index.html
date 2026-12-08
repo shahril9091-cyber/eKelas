@@ -160,13 +160,28 @@
   .auth-btn { margin-top: 6px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; font: inherit; font-size: .8rem; font-weight: 600; border-radius: 999px; padding: 4px 12px; cursor: pointer; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .auth-btn.in { background: rgba(255,255,255,.15); }
   .kunci { color: var(--muted); font-style: italic; font-size: .85em; }
-  .pdpa { max-width: 480px; border: 0; border-radius: 16px; padding: 26px 24px; text-align: center; }
-  .pdpa::backdrop { background: rgba(10, 20, 40, .55); }
-  .pdpa h2 { margin: 6px 0 10px; font-size: 1.2rem; }
-  .pdpa p { margin: 0 0 10px; line-height: 1.55; }
-  .pdpa p.kecil { font-size: .85rem; color: var(--muted); }
-  .pdpa-ico { width: 54px; height: 54px; border-radius: 50%; background: var(--brand-soft); display: grid; place-items: center; margin: 0 auto; font-size: 24px; }
-  .pdpa .acts-row { justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  /* ---- Popup PDPA: kad putih di tengah, latar belakang kabur tetapi masih kelihatan ---- */
+  .pdpa { position: relative; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; border: 0; border-radius: 22px; padding: 30px 30px 26px; text-align: center; color: var(--ink); background: #ffffff; box-shadow: 0 24px 60px rgba(10, 25, 60, .35); }
+  .pdpa::backdrop { background: rgba(225, 230, 240, .38); -webkit-backdrop-filter: blur(7px) saturate(.9); backdrop-filter: blur(7px) saturate(.9); }
+  .pdpa[open] { animation: pdpa-masuk .22s ease-out; }
+  @keyframes pdpa-masuk { from { transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+  .pdpa-x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--brand); background: #ffffff; color: var(--brand); font: 600 1rem/1 system-ui, sans-serif; cursor: pointer; }
+  .pdpa-x:hover { background: var(--brand-soft); }
+  .pdpa-ico { width: 58px; height: 58px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; margin: 0 auto 4px; }
+  .pdpa-ico svg { width: 26px; height: 26px; }
+  .pdpa h2 { margin: 10px 0 10px; font-size: 1.35rem; font-weight: 750; color: #111a2b; }
+  .pdpa p { margin: 0 0 10px; line-height: 1.6; color: #3a4556; }
+  .pdpa p b { color: #1b2430; }
+  .pdpa p.kecil { margin-top: 14px; font-size: .8rem; line-height: 1.55; color: var(--muted); }
+  .pdpa .pdpa-btn { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 18px; }
+  .pdpa .pdpa-btn .btn { min-width: 190px; padding: 10px 18px; border-radius: 10px; }
+  .pdpa .pdpa-btn .btn.primary { box-shadow: 0 6px 16px rgba(30, 58, 110, .3); }
+  @media screen and (max-width: 640px) {
+    dialog.pdpa { width: calc(100vw - 28px); max-width: 440px; height: fit-content; max-height: calc(100dvh - 28px); margin: auto; padding: 26px 20px 22px; border-radius: 20px; }
+    .pdpa h2 { font-size: 1.15rem; padding-inline: 26px; }
+    .pdpa p { font-size: .9rem; }
+    .pdpa .pdpa-btn .btn { width: 100%; }
+  }
   .login input { flex: 1; min-width: 0; }
   .msg { margin: 10px 0 0; font-size: .9rem; color: var(--err); min-height: 1.3em; }
   .drop { display: block; border: 2px dashed var(--line); border-radius: var(--radius); padding: 34px 16px; text-align: center; cursor: pointer; color: var(--muted); }
@@ -377,12 +392,13 @@
 
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 <dialog id="pdpa" class="pdpa" aria-labelledby="pdpa-title">
-  <div class="pdpa-ico" aria-hidden="true">🔒</div>
+  <button class="pdpa-x" type="button" id="pdpa-x" aria-label="Tutup">✕</button>
+  <div class="pdpa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
   <h2 id="pdpa-title">Makluman Perlindungan Data</h2>
   <p>Tanpa log masuk, anda boleh melihat <b>maklumat asas</b> murid dan kelas sahaja: nama, kelas, jantina dan status.</p>
   <p><b>ID Murid dan No. Kad Pengenalan</b> murid hanya dipaparkan kepada guru dan staf SK Seri Jaya yang <b>log masuk menggunakan e-mel DELIMa KPM</b> (<i>@moe-dl.edu.my</i>).</p>
   <p class="kecil">Langkah ini mematuhi Akta Perlindungan Data Peribadi 2010 (PDPA). Guru baharu yang belum mempunyai akses boleh log masuk dan menekan <b>Mohon akses</b> di tab Tetapan.</p>
-  <div class="acts-row">
+  <div class="pdpa-btn">
     <button class="btn" type="button" id="pdpa-tutup">Lihat maklumat asas</button>
     <button class="btn primary" type="button" id="pdpa-login">Log masuk dengan DELIMa</button>
   </div>
@@ -870,6 +886,11 @@ function mungkinPdpa() {
   if (!$('#dlg').open) $('#pdpa').showModal();
 }
 $('#pdpa-tutup').onclick = () => $('#pdpa').close();
+$('#pdpa-x').onclick = () => $('#pdpa').close();
+$('#pdpa').addEventListener('click', (e) => { // klik di luar kad (pada latar kabur) = tutup
+  const r = $('#pdpa').getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('#pdpa').close();
+});
 $('#pdpa-login').onclick = () => { $('#pdpa').close(); login(); };
 
 /* ---- Mohon akses (guru baharu, kerani, dll.) ---- */
